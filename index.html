@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>青传力 Youth Story Hub - 新时代青年中国故事国际传播赋能平台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 全局样式设定 */
+        body { font-family: 'Noto Sans SC', sans-serif; scroll-behavior: smooth; background-color: #f8fafc; }
+        h1, h2, h3, .number-font { font-family: 'Oswald', sans-serif; }
+        
+        /* 品牌色定义 (源自Logo) */
+        :root { --brand-blue: #003366; --brand-red: #d9232e; }
+        
+        /* 1. Hero区域动态背景 */
+        .hero-section {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            position: relative; overflow: hidden;
+        }
+        .hero-pattern {
+            position: absolute; inset: 0;
+            background-image: radial-gradient(#ffffff 1px, transparent 1px);
+            background-size: 30px 30px; opacity: 0.05;
+        }
+        
+        /* 2. 玻璃拟态卡片 (Glassmorphism) */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover { 
+            transform: translateY(-8px); 
+            box-shadow: 0 20px 40px rgba(0,51,102, 0.15); 
+            border-color: var(--brand-blue); 
+        }
+
+        /* 3. 深色高级卡片 (用于To B服务) */
+        .dark-card {
+            background: linear-gradient(145deg, #0f172a, #1e293b);
+            color: white; border: 1px solid #334155;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .dark-card:hover { 
+            transform: translateY(-8px); 
+            box-shadow: 0 20px 40px rgba(0,0,0, 0.3); 
+            border-color: var(--brand-red); 
+        }
+
+        /* 4. 入场动画 */
+        .animate-up { animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; transform: translateY(20px); }
+        @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+        
+        /* 5. 锚点偏移 (防止导航栏遮挡内容) */
+        section { scroll-margin-top: 6rem; }
+
+        /* 6. 超链接交互样式 */
+        .link-hover { position: relative; }
+        .link-hover::after {
+            content: ''; position: absolute; width: 0; height: 2px; bottom: -2px; left: 0;
+            background-color: var(--brand-blue); transition: width 0.3s;
+        }
+        .link-hover:hover::after { width: 100%; }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <header class="fixed w-full z-50 bg-white/95 backdrop-blur-md shadow-sm transition-all duration-300">
+        <div class="container mx-auto px-6 h-20 flex justify-between items-center">
+            <a href="#" class="flex items-center gap-3 group">
+                <img src="logo.png" alt="Youth Story Hub" class="h-10 w-auto object-contain transition group-hover:scale-105" 
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                <div class="hidden items-center gap-2 text-[#003366]">
+                    <div class="w-8 h-8 bg-[#003366] text-white rounded flex items-center justify-center font-bold">青</div>
+                    <span class="font-bold text-lg">Youth Story Hub</span>
+                </div>
+            </a>
+
+            <nav class="hidden lg:flex items-center gap-8 font-medium text-slate-700 text-[15px]">
+                <a href="#home" class="link-hover hover:text-[#003366] transition">首页</a>
+                <a href="#education" class="link-hover hover:text-[#003366] transition">国际表达实训 (Education)</a>
+                <a href="#service" class="link-hover hover:text-[#003366] transition">双语内容定制 (Service)</a>
+                <a href="#platform" class="link-hover hover:text-[#003366] transition">融媒平台 (Platform)</a>
+                <a href="#team" class="link-hover hover:text-[#003366] transition">团队与依托</a>
+            </nav>
+
+            <a href="#contact" class="hidden md:inline-flex px-8 py-2.5 bg-[#003366] text-white rounded-full font-bold text-sm hover:bg-[#002244] transition shadow-lg shadow-blue-900/20 items-center gap-2 group">
+                <span>合作咨询</span>
+                <i class="fas fa-arrow-right group-hover:translate-x-1 transition"></i>
+            </a>
+        </div>
+    </header>
+
+    <section id="home" class="hero-section min-h-screen flex items-center pt-20 text-white">
+        <div class="hero-pattern"></div>
+        <div class="container mx-auto px-6 grid md:grid-cols-2 gap-16 items-center relative z-10">
+            <div class="animate-up" style="animation-delay: 0.1s;">
+                <div class="inline-flex items-center gap-2 px-3 py-1 bg-white/10 border border-white/20 rounded-full mb-6 backdrop-blur-sm cursor-default">
+                    <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+                    <span class="text-xs font-bold tracking-widest uppercase">Telling China's Story to the World</span>
+                </div>
+                <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+                    让世界听懂<br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-200 to-white">青年的声音</span>
+                </h1>
+                <p class="text-lg text-blue-100/80 mb-8 max-w-lg font-light leading-relaxed">
+                    不仅是“会英语”，更要“会讲故事”。<br>
+                    我们致力于构建<b>“培训+服务+平台”</b>一体化的青年国际传播生态。
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#education" class="px-8 py-3 bg-[#d9232e] text-white rounded-lg font-bold hover:bg-red-700 transition shadow-lg shadow-red-900/20 text-center flex items-center justify-center gap-2">
+                        <i class="fas fa-play-circle"></i> 浏览实训体系
+                    </a>
+                    <a href="#service" class="px-8 py-3 bg-white/10 backdrop-blur border border-white/30 text-white rounded-lg font-bold hover:bg-white/20 transition text-center">
+                        寻求商业合作
+                    </a>
+                </div>
+            </div>
+            
+            <div class="hidden md:block animate-up" style="animation-delay: 0.3s;">
+                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/10 shadow-2xl transform rotate-1 hover:rotate-0 transition duration-500 cursor-default">
+                    <div class="flex justify-between items-center mb-6 border-b border-white/10 pb-4">
+                        <span class="font-bold flex items-center gap-2"><i class="fas fa-chart-line text-blue-400"></i> 传播效能看板</span>
+                        <span class="text-xs bg-green-500/20 text-green-300 px-2 py-1 rounded">Live</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-[#0f172a]/60 p-4 rounded-xl border border-white/5 hover:border-blue-400/50 transition">
+                            <p class="text-xs text-blue-300 mb-1">覆盖高校用户</p>
+                            <p class="text-3xl font-bold number-font">50W+</p>
+                        </div>
+                        <div class="bg-[#0f172a]/60 p-4 rounded-xl border border-white/5 hover:border-blue-400/50 transition">
+                            <p class="text-xs text-blue-300 mb-1">孵化双语作品</p>
+                            <p class="text-3xl font-bold number-font">1,240+</p>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-white/5 text-xs text-blue-200/60 flex justify-between">
+                        <span>数据来源：青传力平台监测中心</span>
+                        <span>Update: Just Now</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-[#f8fafc]">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-20 animate-up">
+                <span class="text-[#003366] font-bold tracking-[0.2em] text-xs uppercase">Core Business</span>
+                <h2 class="text-4xl font-bold text-slate-900 mt-3">三大核心业务板块 <span class="text-[#d9232e]">.</span></h2>
+                <div class="w-16 h-1 bg-[#d9232e] mx-auto mt-5"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                
+                <div id="education" class="glass-card rounded-2xl overflow-hidden flex flex-col h-full animate-up" style="animation-delay: 0.2s;">
+                    <div class="relative h-48 bg-slate-900 group cursor-pointer overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover opacity-60 group-hover:scale-105 transition duration-700">
+                        <div class="absolute inset-0 flex flex-col items-center justify-center text-white">
+                            <div class="w-14 h-14 bg-[#d9232e] rounded-full flex items-center justify-center mb-2 shadow-lg group-hover:scale-110 transition">
+                                <i class="fas fa-graduation-cap ml-1 text-2xl"></i>
+                            </div>
+                            <span class="text-xs font-bold tracking-wider uppercase bg-black/50 px-2 py-1 rounded">Systematic Training</span>
+                        </div>
+                    </div>
+                    <div class="p-8 flex-1 flex flex-col">
+                        <div class="mb-6">
+                            <h3 class="text-xl font-bold text-[#003366] mb-1">国际表达实训系统</h3>
+                            <p class="text-xs text-slate-400 uppercase tracking-wide">To C / To 高校</p>
+                        </div>
+                        <div class="space-y-4 flex-1">
+                            <p class="text-sm text-slate-600 mb-4">国内首个聚焦“讲好中国故事”的标准化教学方案，兼顾学习效率与推广可行性。</p>
+                            
+                            <div class="p-3 bg-blue-50/50 rounded-lg border border-blue-100 hover:bg-blue-50 transition cursor-pointer group">
+                                <div class="flex justify-between items-center">
+                                    <span class="font-bold text-sm text-[#003366]">10分钟微课堂</span>
+                                    <i class="fas fa-chevron-right text-xs text-blue-300 group-hover:text-blue-600 transition"></i>
+                                </div>
+                                <p class="text-xs text-slate-500 mt-1">跨文化叙事逻辑 + 语言修辞优化</p>
+                            </div>
+                            
+                            <div class="p-3 bg-blue-50/50 rounded-lg border border-blue-100 hover:bg-blue-50 transition cursor-pointer group">
+                                <div class="flex justify-between items-center">
+                                    <span class="font-bold text-sm text-[#003366]">实战训练营 (Bootcamp)</span>
+                                    <i class="fas fa-chevron-right text-xs text-blue-300 group-hover:text-blue-600 transition"></i>
+                                </div>
+                                <p class="text-xs text-slate-500 mt-1">模拟TikTok发布 + 外籍导师反馈</p>
+                            </div>
+                        </div>
+                        <a href="#" class="mt-8 flex items-center justify-center gap-2 text-sm font-bold text-[#003366] hover:underline">
+                            <i class="far fa-file-pdf"></i> 下载课程大纲
+                        </a>
+                    </div>
+                </div>
+
+                <div id="service" class="dark-card rounded-2xl overflow-hidden flex flex-col h-full animate-up transform md:-translate-y-4" style="animation-delay: 0.3s;">
+                    <div class="h-1 bg-gradient-to-r from-[#d9232e] to-orange-500"></div>
+                    <div class="p-8 flex-1 flex flex-col">
+                        <div class="flex justify-between items-start mb-8">
+                            <div>
+                                <h3 class="text-xl font-bold text-white">双语内容定制服务</h3>
+                                <p class="text-xs text-slate-400 mt-1 uppercase tracking-wide">To B / To G (盈利核心)</p>
+                            </div>
+                            <div class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center text-white">
+                                <i class="fas fa-gem"></i>
+                            </div>
+                        </div>
+                        <div class="space-y-6 flex-1">
+                            <div class="relative pl-4 border-l-2 border-[#d9232e] hover:pl-6 transition-all cursor-default">
+                                <h4 class="font-bold text-base text-white">文化地理系列纪录片</h4>
+                                <p class="text-sm text-slate-400 mt-1">与地方文旅合作，以非遗、民俗为主题，原生植入旅游信息。</p>
+                            </div>
+                            <div class="relative pl-4 border-l-2 border-blue-500 hover:pl-6 transition-all cursor-default">
+                                <h4 class="font-bold text-base text-white">品牌叙事工坊</h4>
+                                <p class="text-sm text-slate-400 mt-1">为企业定制“品牌中国故事”，提供从脚本到拍摄的全案服务。</p>
+                            </div>
+                            <div class="relative pl-4 border-l-2 border-purple-500 hover:pl-6 transition-all cursor-default">
+                                <h4 class="font-bold text-base text-white">跨境资源对接</h4>
+                                <p class="text-sm text-slate-400 mt-1">为海外媒体推荐优质内容，收取中介服务费。</p>
+                            </div>
+                        </div>
+                        <button class="w-full mt-8 py-3 bg-[#d9232e] text-white rounded font-bold hover:bg-red-700 transition shadow-lg shadow-red-900/50 flex justify-center items-center gap-2">
+                            <span>获取服务报价</span>
+                            <i class="fas fa-download text-xs opacity-70"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="platform" class="glass-card rounded-2xl overflow-hidden flex flex-col h-full animate-up" style="animation-delay: 0.4s;">
+                    <div class="bg-slate-50 p-6 border-b border-slate-100">
+                        <h3 class="text-xl font-bold text-[#003366] mb-1">融媒传播平台</h3>
+                        <p class="text-xs text-slate-400 mb-4 uppercase tracking-wide">Platform & Assets</p>
+                        <div class="relative group">
+                            <input type="text" placeholder="Search: 非遗 / 美食 / 金句..." class="w-full pl-10 pr-4 py-3 bg-white border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-[#003366] shadow-sm transition">
+                            <i class="fas fa-search absolute left-4 top-3.5 text-slate-400 group-hover:text-[#003366] transition"></i>
+                        </div>
+                    </div>
+                    <div class="p-8 flex-1 flex flex-col">
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <a href="#" class="text-center p-4 rounded-xl bg-orange-50 hover:bg-orange-100 transition group">
+                                <i class="fas fa-database text-orange-500 text-2xl mb-2 group-hover:scale-110 transition"></i>
+                                <p class="text-xs font-bold text-slate-700">优质内容资产库</p>
+                            </a>
+                            <a href="#" class="text-center p-4 rounded-xl bg-indigo-50 hover:bg-indigo-100 transition group">
+                                <i class="fas fa-globe-asia text-indigo-500 text-2xl mb-2 group-hover:scale-110 transition"></i>
+                                <p class="text-xs font-bold text-slate-700">跨境传播报告</p>
+                            </a>
+                        </div>
+                        <div class="mt-auto pt-6 border-t border-slate-100">
+                            <p class="text-xs font-bold text-slate-400 mb-3 uppercase">International Channels</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2 py-1 bg-slate-100 rounded text-xs text-slate-600 border border-slate-200">孔子学院</span>
+                                <span class="px-2 py-1 bg-slate-100 rounded text-xs text-slate-600 border border-slate-200">海外合作院校</span>
+                                <span class="px-2 py-1 bg-slate-100 rounded text-xs text-slate-600 border border-slate-200">YouTube/TikTok</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="team" class="py-20 bg-white border-t border-slate-100">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="bg-gradient-to-br from-[#0f172a] to-[#334155] p-10 rounded-2xl text-white shadow-2xl flex flex-col justify-center h-full relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -mr-10 -mt-10 blur-2xl group-hover:bg-white/10 transition"></div>
+                    
+                    <div class="flex items-center gap-2 mb-4 opacity-70 relative z-10">
+                        <i class="fas fa-university"></i>
+                        <span class="text-xs font-bold tracking-widest uppercase">Academic Support</span>
+                    </div>
+                    
+                    <div class="my-6 relative z-10">
+                        <img src="school.png" alt="淮阴师范学院" class="h-24 w-auto object-contain brightness-0 invert opacity-90"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+                        <div class="hidden text-3xl font-bold text-white/20">HNU</div>
+                    </div>
+                    
+                    <h3 class="font-bold text-2xl mb-2 relative z-10">淮阴师范学院 · 外国语学院</h3>
+                    <p class="text-sm text-slate-300 mt-2 relative z-10">
+                        指导教师：<span class="font-bold text-white">史红梅、秦苏云</span>
+                    </p>
+                    <p class="text-xs text-slate-400 mt-1 relative z-10">提供专业外语师资、外教团队及国际合作院校渠道支持。</p>
+                </div>
+
+                <div class="pl-0">
+                    <h3 class="text-2xl font-bold text-[#003366] mb-6 flex items-center gap-2">
+                        新青年 · 传中国 团队 
+                        <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full font-normal">Core Team</span>
+                    </h3>
+                    
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-y-10 gap-x-6">
+                        <div class="flex flex-col gap-2 group">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-blue-50 text-[#003366] flex items-center justify-center font-bold shadow-sm group-hover:bg-[#003366] group-hover:text-white transition">沈</div>
+                                <div>
+                                    <p class="text-sm font-bold text-slate-800">沈婕妤</p>
+                                    <p class="text-[10px] text-slate-400 uppercase tracking-wider">Project Lead</p>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-500 pl-13">项目统筹与平台框架设计</p>
+                        </div>
+
+                        <div class="flex flex-col gap-2 group">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-blue-50 text-[#003366] flex items-center justify-center font-bold shadow-sm group-hover:bg-[#003366] group-hover:text-white transition">郇</div>
+                                <div>
+                                    <p class="text-sm font-bold text-slate-800">郇翔宇</p>
+                                    <p class="text-[10px] text-slate-400 uppercase tracking-wider">Content</p>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-500 pl-13">内容策划与英文优化</p>
+                        </div>
+
+                        <div class="flex flex-col gap-2 group">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-blue-50 text-[#003366] flex items-center justify-center font-bold shadow-sm group-hover:bg-[#003366] group-hover:text-white transition">陈</div>
+                                <div>
+                                    <p class="text-sm font-bold text-slate-800">陈李元</p>
+                                    <p class="text-[10px] text-slate-400 uppercase tracking-wider">Content</p>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-500 pl-13">内容策划与创意支持</p>
+                        </div>
+
+                        <div class="flex flex-col gap-2 group">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-blue-50 text-[#003366] flex items-center justify-center font-bold shadow-sm group-hover:bg-[#003366] group-hover:text-white transition">宋</div>
+                                <div>
+                                    <p class="text-sm font-bold text-slate-800">宋吴娇</p>
+                                    <p class="text-[10px] text-slate-400 uppercase tracking-wider">Execution</p>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-500 pl-13">实践活动实施与管理</p>
+                        </div>
+
+                        <div class="flex flex-col gap-2 group">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-blue-50 text-[#003366] flex items-center justify-center font-bold shadow-sm group-hover:bg-[#003366] group-hover:text-white transition">周</div>
+                                <div>
+                                    <p class="text-sm font-bold text-slate-800">周益羽</p>
+                                    <p class="text-[10px] text-slate-400 uppercase tracking-wider">Comm.</p>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-500 pl-13">传播展示与成果呈现</p>
+                        </div>
+
+                        <div class="flex flex-col gap-2 group">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-blue-50 text-[#003366] flex items-center justify-center font-bold shadow-sm group-hover:bg-[#003366] group-hover:text-white transition">钟</div>
+                                <div>
+                                    <p class="text-sm font-bold text-slate-800">钟麟昊</p>
+                                    <p class="text-[10px] text-slate-400 uppercase tracking-wider">Operation</p>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-500 pl-13">资料整理与运行支持</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="bg-[#0f172a] text-slate-400 py-12 text-sm border-t border-slate-800">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center">
+            <div class="flex items-center gap-4 mb-4 md:mb-0">
+                <img src="logo.png" alt="Logo" class="h-8 w-auto brightness-110 grayscale hover:grayscale-0 transition"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+                <span class="hidden font-bold text-lg">Youth Story Hub</span>
+                
+                <span class="text-slate-600">|</span>
+                <span class="text-xs hover:text-white transition cursor-pointer">Privacy Policy</span>
+                <span class="text-slate-600">|</span>
+                <span class="text-xs hover:text-white transition cursor-pointer">Terms of Service</span>
+            </div>
+            <div class="text-xs text-slate-500 text-center md:text-right">
+                <p>&copy; 2026 Youth Story Hub. All Rights Reserved.</p>
+                <p class="mt-1 opacity-50">Empowered by Huaiyin Normal University</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
